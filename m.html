@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moto Montadinha - Peças Shopee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .filtros {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filtros h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .filtro-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filtro-grupo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filtro-grupo label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        .filtro-grupo input, .filtro-grupo select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .filtro-grupo input:focus, .filtro-grupo select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+        }
+
+        .btn-limpar {
+            padding: 12px 25px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .btn-limpar:hover {
+            background: #5a6268;
+        }
+
+        .produtos-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            max-height: 800px;
+            overflow-y: auto;
+        }
+
+        .coluna-produtos {
+            padding: 30px;
+            background: white;
+        }
+
+        .coluna-produtos:nth-child(1) {
+            border-right: 1px solid #eee;
+        }
+
+        .coluna-produtos h2 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .produto {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .produto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #ff6b6b;
+        }
+
+        .produto img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .produto-nome {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .produto-desc {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .produto-preco {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 15px;
+        }
+
+        .btn-comprar {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-comprar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .produtos-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .coluna-produtos:nth-child(1) {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .filtro-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏍️ Moto Montadinha</h1>
+            <p>Melhores peças para sua moto na Shopee - Preços imbatíveis!</p>
+        </div>
+
+        <div class="filtros">
+            <h3>🔍 Filtros</h3>
+            <div class="filtro-container">
+                <div class="filtro-grupo">
+                    <label>Buscar por nome:</label>
+                    <input type="text" id="buscaNome" placeholder="Ex: carburador, filtro...">
+                </div>
+                <div class="filtro-grupo">
+                    <label>Preço até:</label>
+                    <select id="filtroPreco">
+                        <option value="">Todos os preços</option>
+                        <option value="50">R$ 50</option>
+                        <option value="100">R$ 100</option>
+                        <option value="200">R$ 200</option>
+                        <option value="500">R$ 500</option>
+                    </select>
+                </div>
+                <button class="btn-limpar" onclick="limparFiltros()">🧹 Limpar</button>
+            </div>
+        </div>
+
+        <div class="produtos-container" id="produtosContainer">
+            <!-- Produtos serão inseridos aqui pelo JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Banco de dados de produtos (simulando afiliados Shopee)
+        const produtos = [
+            { id: 1, nome: "Carburador PWK 28mm", preco: 189.90, img: "https://images.unsplash.com/photo-1558618047-3c8c76ca3e91?w=300", desc: "Carburador original PWK 28mm para motos trail e cross", coluna: 1 },
+            { id: 2, nome: "Filtro de Ar K&N", preco: 89.90, img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?w=300", desc: "Filtro esportivo de alta performance", coluna: 1 },
+            { id: 3, nome: "Pastilhas de Freio EBC", preco: 129.90, img: "https://images.unsplash.com/photo-1558618048-7f896a87b2eb?w=300", desc: "Pastilhas de freio de alta durabilidade", coluna: 1 },
+            { id: 4, nome: "Corrente 428 120 Elos", preco: 79.90, img: "https://images.unsplash.com/photo-1583121274601-9e2820c69887?w=300", desc: "Corrente reforçada 428 com 120 elos", coluna: 1 },
+            { id: 5, nome: "Pneu 3.00-17 Pirelli", preco: 299.90, img: "https://images.unsplash.com/photo-1558618046-7f896a8720b2?w=300", desc: "Pneu street 3.00-17 alta aderência", coluna: 1 },
+            { id: 6, nome: "Escapamento Racing", preco: 399.90, img: "https://images.unsplash.com/photo-1558618045-7f896a8720b1?w=300", desc: "Escape esportivo inox com som grave", coluna: 1 },
+            
+            { id: 7, nome: "Bateria Moura 12V", preco: 249.90, img: "https://images.unsplash.com/photo-1583121274600-9e2820c69886?w=300", desc: "Bateria de longa duração 12V 7Ah", coluna: 2 },
+            { id: 8, nome: "CDI Digital Programável", preco: 159.90, img: "https://images.unsplash.com/photo-1558618044-7f896a8720b0?w=300", desc: "CDI digital com ajuste de rotação", coluna: 2 },
+            { id: 9, nome: "Braço de Sinaleira", preco: 45.90, img: "https://images.unsplash.com/photo-1558618043-7f896a871ff9?w=300", desc: "Sinaleira LED homologada Detran", coluna: 2 },
+            { id: 10, nome: "Retrovisor Universal", preco: 39.90, img: "https://images.unsplash.com/photo-1558618042-7f896a871ff8?w=300", desc: "Retrovisor anti-vibração c/ LED", coluna: 2 },
+            { id: 11, nome: "Lanterna Traseira LED", preco: 89.90, img: "https://images.unsplash.com/photo-1558618041-7f896a871ff7?w=300", desc: "Lanterna traseira homologada", coluna: 2 },
+            { id: 12, nome: "Kit Marcha 13/42", preco: 179.90, img: "https://images.unsplash.com/photo-1558618040-7f896a871ff6?w=300", desc: "Pinhão e coroa para mais torque", coluna: 2 }
+        ];
+
+        let produtosFiltrados = [...produtos];
+
+        // Renderiza produtos
+        function renderizarProdutos() {
+            const container = document.getElementById('produtosContainer');
+            
+            // Separa por coluna
+            const coluna1 = produtosFiltrados.filter(p => p.coluna === 1);
+            const coluna2 = produtosFiltrados.filter(p => p.coluna === 2);
+
+            container.innerHTML = `
+                <div class="coluna-produtos">
+                    <h2>🔥 Mais Vendidos</h2>
+                    ${coluna1.map(produto => criarCardProduto(produto)).join('')}
+                </div>
+                <div class="coluna-produtos">
+                    <h2>⭐ Novidades</h2>
+                    ${coluna2.map(produto => criarCardProduto(produto)).join('')}
+                </div>
+            `;
+        }
+
+        // Cria card do produto
+        function criarCardProduto(produto) {
+            return `
+                <div class="produto" data-preco="${produto.preco}" data-nome="${produto.nome.toLowerCase()}">
+                    <img src="${produto.img}" alt="${produto.nome}" loading="lazy">
+                    <div class="produto-nome">${produto.nome}</div>
+                    <div class="produto-desc">${produto.desc}</div>
+                    <div class="produto-preco">R$ ${produto.preco.toFixed(2).replace('.', ',')}</div>
+                    <button class="btn-comprar" onclick="comprar('${produto.id}')">
+                        🛒 Comprar na Shopee
+                    </button>
+                </div>
+            `;
+        }
+
+        // Função de compra (simula link afiliado)
+        function comprar(id) {
+            const produto = produtos.find(p => p.id == id);
+            const linkAfiliado = `https://shopee.com.br/produto-${id}?afiliado=SEU_ID`;
+            window.open(linkAfiliado, '_blank');
+            alert(`🔗 Abrindo ${produto.nome} na Shopee!\n💰 Ganhe comissão como afiliado!`);
+        }
+
+        // Filtros em tempo real
+        document.getElementById('buscaNome').addEventListener('input', filtrarProdutos);
+        document.getElementById('filtroPreco').addEventListener('change', filtrarProdutos);
+
+        function filtrarProdutos() {
+            const termo = document.getElementById('buscaNome').value.toLowerCase();
+            const precoMax = document.getElementById('filtroPreco').value || 9999;
+
+            produtosFiltrados = produtos.filter(produto => 
+                produto.nome.toLowerCase().includes(termo) &&
+                produto.preco <= parseFloat(precoMax)
+            );
+
+            renderizarProdutos();
+        }
+
+        // Limpar filtros
+        function limparFiltros() {
+            document.getElementById('buscaNome').value = '';
+            document.getElementById('filtroPreco').value = '';
+            produtosFiltrados = [...produtos];
+            renderizarProdutos();
+        }
+
+        // Inicializa
+        renderizarProdutos();
+    </script>
+</body>
+</html>
